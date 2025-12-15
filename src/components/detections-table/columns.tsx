@@ -18,6 +18,7 @@ export const columns = [
     columnHelper.accessor('title', {
         header: () => <span>Title</span>,
         cell: (info) => info.getValue(),
+        filterFn: 'includesString',
     }),
     columnHelper.accessor('status', {
         header: () => <span>Status</span>,
