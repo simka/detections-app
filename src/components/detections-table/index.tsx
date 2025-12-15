@@ -5,7 +5,7 @@ import {
     getFilteredRowModel,
 } from "@tanstack/react-table"
 
-import { type Detection } from "@/types"
+import { type Category, type Detection, type Service, type SeverityLevel } from "@/types"
 import {
     Table,
     TableBody,
@@ -17,6 +17,10 @@ import {
 import { DebouncedInput } from "@/components/debounced-input"
 
 import { columns } from './columns'
+import { Button } from "../ui/button"
+import { SeverityFilter } from "./filters/severity-filter"
+import { ServiceFilter } from "./filters/service-filter"
+import { CategoryFilter } from "./filters/category-filter"
 
 interface DetectionsTableProps {
     detections: Detection[]
@@ -31,12 +35,31 @@ export function DetectionsTable({ detections }: DetectionsTableProps) {
 
     return (
         <div>
-            <DebouncedInput
-                placeholder="Search by detection name"
-                className="mb-5"
-                value={table.getColumn('title')?.getFilterValue() as string ?? ""}
-                onChange={value => table.getColumn('title')?.setFilterValue(value)}
-            />
+            <div className="mb-5">
+                <DebouncedInput
+                    placeholder="Search by detection name"
+                    className="mb-3"
+                    value={table.getColumn('title')?.getFilterValue() as string ?? ""}
+                    onChange={value => table.getColumn('title')?.setFilterValue(value)}
+                />
+                <div className="mb-3 flex gap-3">
+                    <SeverityFilter
+                        value={table.getColumn("severity")?.getFilterValue() as SeverityLevel ?? ""}
+                        onChange={value => table.getColumn('severity')?.setFilterValue(value)}
+                    />
+                    <ServiceFilter
+                        value={table.getColumn("service")?.getFilterValue() as Service ?? ""}
+                        onChange={value => table.getColumn('service')?.setFilterValue(value)}
+                    />
+                    <CategoryFilter
+                        value={table.getColumn("categoryRef")?.getFilterValue() as Category ?? ""}
+                        onChange={value => table.getColumn('categoryRef')?.setFilterValue(value)}
+                    />
+                </div>
+                <Button onClick={() => table.resetColumnFilters()}>
+                    Reset all filters
+                </Button>
+            </div>
             <div className="overflow-hidden rounded-md border">
                 <Table>
                     <TableHeader>
