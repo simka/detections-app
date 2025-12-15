@@ -20,7 +20,7 @@ const severities: SeverityLevel[] = ['high', 'low']
 export function SeverityFilter({ value, onChange }: SeverityFilterProps) {
     return (
         <Select value={value} onValueChange={onChange}>
-            <SelectTrigger className="w-24">
+            <SelectTrigger className="w-32">
                 <SelectValue placeholder="Severity" />
             </SelectTrigger>
             <SelectContent>

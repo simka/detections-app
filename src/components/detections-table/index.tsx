@@ -34,7 +34,7 @@ export function DetectionsTable({ detections }: DetectionsTableProps) {
     })
 
     return (
-        <div>
+        <div className="flex flex-col h-full">
             <div className="mb-5">
                 <DebouncedInput
                     placeholder="Search by detection name"
@@ -60,7 +60,7 @@ export function DetectionsTable({ detections }: DetectionsTableProps) {
                     Reset all filters
                 </Button>
             </div>
-            <div className="overflow-hidden rounded-md border">
+            <div className="overflow-auto flex-1 rounded-md border">
                 <Table>
                     <TableHeader>
                         {table.getHeaderGroups().map((headerGroup) => (

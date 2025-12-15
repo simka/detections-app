@@ -5,10 +5,8 @@ import { DetectionsError } from '@/components/detections-error';
 function App() {
   const { data, isError, fetchDetections } = useDetections();
 
-  console.log(data)
-
   return (
-    <main className='m-8'>
+    <main className='p-8 h-[96vh]'>
       <h1 className='mb-3 text-3xl font-bold'>Detections</h1>
       {isError ? (
         <div className='mx-auto max-w-lg'>
