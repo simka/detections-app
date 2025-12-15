@@ -76,3 +76,8 @@ export type Detection = {
      */
     categoryRef?: "malicious_behavior_on_a_system" | "unusual_login_or_user_activity" | "execution_with_malicious_intent" | "unusual_software_activity" | "unauthorized_data_access" | "uncategorized";
 }
+
+export type Category = NonNullable<Detection["categoryRef"]>
+export type SeverityLevel = NonNullable<Detection["severity"]>
+export type Service = NonNullable<Detection["service"]>
+export type Status = NonNullable<Detection["status"]>
