@@ -1,34 +1,22 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useDetections } from '@/services/detections';
+import { DetectionsTable } from "@/components/detections-table"
+import { DetectionsError } from '@/components/detections-error';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { data, isError, fetchDetections } = useDetections();
+
+  console.log(data)
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <main className='m-8'>
+      <h1 className='mb-3 text-3xl font-bold'>Detections</h1>
+      {isError ? (
+        <div className='mx-auto max-w-lg'>
+          <DetectionsError onRetry={() => fetchDetections(0)} />
+        </div>
+      ) : <DetectionsTable detections={data} />
+      }
+    </main>
   )
 }
 
