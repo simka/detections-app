@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
-import { type Detection } from '../types'
+import { type Detection } from '@/types'
 
 const PAGE_SIZE = 100;
 const API_ENDPOINT = 'https://front.heyering.com';
@@ -10,7 +10,9 @@ export function useDetections() {
     const [isLoading, setIsLoading] = useState(true);
     const [isError, setIsError] = useState(false);
 
-    const fetchDetections = (async (page: number) => {
+    const fetchDetections = useCallback(async (page: number) => {
+        setIsError(false);
+
         try {
             const response = await fetch(`${API_ENDPOINT}/detections?page=${page}&limit=${PAGE_SIZE}`, {
                 headers: {
@@ -29,7 +31,7 @@ export function useDetections() {
         } finally {
             setIsLoading(false);
         }
-    })
+    }, [])
 
     useEffect(() => {
         fetchDetections(0);
